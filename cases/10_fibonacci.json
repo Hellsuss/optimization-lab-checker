@@ -1,0 +1,25 @@
+{
+  "input": {
+    "dimension": 1,
+    "direction": "min",
+    "objective": {"kind": "quadratic_1d", "a": 1, "b": -4, "c": 5},
+    "method": "fibonacci",
+    "initial_interval": [0, 5],
+    "method_params": {"target_width": 0.1, "probe_offset": 0.001},
+    "constraints": [
+      {"coefficients": [1], "sign": ">=", "rhs": 0},
+      {"coefficients": [1], "sign": "<=", "rhs": 5}
+    ],
+    "output_fields": ["x_star", "f_star", "step_observations"]
+  },
+  "checks": ["numerical", "trajectory"],
+  "reference": {"x_star": [2], "f_star": 1},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 0.1, "rtol": 0},
+    "value": {"atol": 0.01, "rtol": 0},
+    "constraint_atol": [0, 0]
+  },
+  "limits": {"time_limit_ms": 1700, "memory_limit_mib": 64}
+}

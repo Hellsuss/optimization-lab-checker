@@ -1,0 +1,24 @@
+{
+  "input": {
+    "dimension": 1,
+    "direction": "min",
+    "objective": {"kind": "quadratic_1d", "a": 2, "b": -12, "c": 1},
+    "method": "scipy_minimize_scalar_bounded",
+    "initial_interval": [0, 5],
+    "constraints": [
+      {"coefficients": [1], "sign": ">=", "rhs": 0},
+      {"coefficients": [1], "sign": "<=", "rhs": 5}
+    ],
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [3], "f_star": -17},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-5, "rtol": 0},
+    "value": {"atol": 1e-9, "rtol": 0},
+    "constraint_atol": [0, 0]
+  },
+  "limits": {"time_limit_ms": 6000, "memory_limit_mib": 256}
+}

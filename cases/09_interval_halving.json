@@ -1,0 +1,20 @@
+{
+  "input": {
+    "dimension": 1,
+    "direction": "min",
+    "objective": {"kind": "quadratic_1d", "a": 2, "b": -12, "c": 1},
+    "method": "interval_halving",
+    "initial_interval": [0, 4],
+    "stopping": {"interval_width": 0.001},
+    "output_fields": ["x_star", "f_star", "step_observations"]
+  },
+  "checks": ["numerical", "trajectory"],
+  "reference": {"x_star": [3], "f_star": -17},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 0.001, "rtol": 0},
+    "value": {"atol": 0.001, "rtol": 0}
+  },
+  "limits": {"time_limit_ms": 1600, "memory_limit_mib": 64}
+}

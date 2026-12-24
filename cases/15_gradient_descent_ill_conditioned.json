@@ -1,0 +1,30 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {
+      "kind": "quadratic",
+      "matrix": [[2, 0], [0, 0.0002]],
+      "linear": [0, 0],
+      "constant": 0
+    },
+    "method": "gradient_descent",
+    "initial_point": [1, 1],
+    "method_params": {"step_size": 0.25},
+    "stopping": {"grad_norm": 2e-5, "grad_norm_type": "l2", "max_iter": 50000},
+    "output_fields": ["x_star", "f_star", "step_observations"]
+  },
+  "checks": ["numerical", "trajectory"],
+  "reference": {
+    "x_star": [0, 0],
+    "f_star": 0
+  },
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "distance", "norm": "l2", "threshold": 0.1},
+    "value": {"atol": 0.0001, "rtol": 0},
+    "first_step_atol": 1e-8
+  },
+  "limits": {"time_limit_ms": 3100, "memory_limit_mib": 64}
+}

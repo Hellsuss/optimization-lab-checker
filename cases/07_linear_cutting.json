@@ -1,0 +1,25 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {"kind": "linear", "linear": [12, 16], "constant": 0},
+    "constraints": [
+      {"coefficients": [2, 6], "sign": ">=", "rhs": 24},
+      {"coefficients": [5, 4], "sign": ">=", "rhs": 31},
+      {"coefficients": [2, 3], "sign": ">=", "rhs": 18},
+      {"coefficients": [1, 0], "sign": ">=", "rhs": 0},
+      {"coefficients": [0, 1], "sign": ">=", "rhs": 0}
+    ],
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [3, 4], "f_star": 100},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-6, "rtol": 0},
+    "value": {"atol": 2.8e-5, "rtol": 0},
+    "constraint_atol": [8e-6, 9e-6, 5e-6, 1e-6, 1e-6]
+  },
+  "limits": {"time_limit_ms": 4000, "memory_limit_mib": 128}
+}

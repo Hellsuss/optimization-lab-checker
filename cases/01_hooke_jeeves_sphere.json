@@ -1,0 +1,26 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {
+      "kind": "quadratic",
+      "matrix": [[2, 0], [0, 2]],
+      "linear": [0, 0],
+      "constant": 0
+    },
+    "method": "hooke_jeeves",
+    "initial_point": [2, -1],
+    "method_params": {"initial_steps": [1.0, 1.0], "pattern_factor": 1.0, "step_divisor": 2.0},
+    "stopping": {"search_step": 1e-5, "max_iter": 2000},
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [0, 0], "f_star": 0},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-4, "rtol": 0},
+    "value": {"atol": 2.01e-8, "rtol": 0}
+  },
+  "limits": {"time_limit_ms": 1800, "memory_limit_mib": 64}
+}

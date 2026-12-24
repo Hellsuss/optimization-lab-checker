@@ -1,0 +1,21 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {"kind": "rosenbrock_2d", "alpha": 1, "beta": 100},
+    "constraints": [
+      {"coefficients": [1, 0], "sign": "<=", "rhs": 0}
+    ],
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [0, 0], "f_star": 1},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-4, "rtol": 0},
+    "value": {"atol": 2.1e-4, "rtol": 0},
+    "constraint_atol": [1e-6]
+  },
+  "limits": {"time_limit_ms": 3000, "memory_limit_mib": 128}
+}

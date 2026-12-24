@@ -1,0 +1,30 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {
+      "kind": "quadratic",
+      "matrix": [[2, 0], [0, 0.0002]],
+      "linear": [0, 0],
+      "constant": 0
+    },
+    "method": "newton",
+    "initial_point": [1, 1],
+    "method_params": {"step_size": 1},
+    "stopping": {"max_iter": 1},
+    "output_fields": ["x_star", "f_star", "step_observations"]
+  },
+  "checks": ["numerical", "trajectory"],
+  "reference": {
+    "x_star": [0, 0],
+    "f_star": 0
+  },
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-5, "rtol": 0},
+    "value": {"atol": 1.01e-10, "rtol": 0},
+    "first_step_atol": 1e-5
+  },
+  "limits": {"time_limit_ms": 1900, "memory_limit_mib": 64}
+}

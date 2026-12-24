@@ -1,0 +1,21 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {"kind": "quadratic", "matrix": [[2, 0], [0, 0]], "linear": [-4, 0], "constant": 4},
+    "constraints": [
+      {"coefficients": [0, 1], "sign": ">=", "rhs": 0},
+      {"coefficients": [0, 1], "sign": "<=", "rhs": 3}
+    ],
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"f_star": 0},
+  "comparison": {
+    "target": "value",
+    "optima": "multiple",
+    "value": {"atol": 1e-6, "rtol": 0},
+    "constraint_atol": [1e-6, 1e-6]
+  },
+  "limits": {"time_limit_ms": 3000, "memory_limit_mib": 128}
+}

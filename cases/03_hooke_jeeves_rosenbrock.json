@@ -1,0 +1,21 @@
+{
+  "input": {
+    "dimension": 2,
+    "direction": "min",
+    "objective": {"kind": "rosenbrock_2d", "alpha": 1, "beta": 100},
+    "method": "hooke_jeeves",
+    "initial_point": [-1.2, 1],
+    "method_params": {"initial_steps": [0.5, 0.5], "pattern_factor": 1.0, "step_divisor": 2.0},
+    "stopping": {"search_step": 1e-5, "max_iter": 2000},
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [1, 1], "f_star": 0},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 1e-3, "rtol": 0},
+    "value": {"atol": 1e-3, "rtol": 0}
+  },
+  "limits": {"time_limit_ms": 1800, "memory_limit_mib": 64}
+}

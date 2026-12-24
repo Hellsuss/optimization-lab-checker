@@ -1,0 +1,20 @@
+{
+  "input": {
+    "dimension": 1,
+    "direction": "min",
+    "objective": {"kind": "quadratic_1d", "a": 1, "b": 5, "c": 11},
+    "method": "uniform_search",
+    "initial_interval": [-4, 0],
+    "method_params": {"grid_step": 0.5},
+    "output_fields": ["x_star", "f_star"]
+  },
+  "checks": ["numerical"],
+  "reference": {"x_star": [-2.5], "f_star": 4.75},
+  "comparison": {
+    "target": "both",
+    "optima": "unique",
+    "point": {"mode": "coordinates", "atol": 0, "rtol": 0},
+    "value": {"atol": 0, "rtol": 0}
+  },
+  "limits": {"time_limit_ms": 1700, "memory_limit_mib": 64}
+}
